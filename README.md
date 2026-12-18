@@ -16,14 +16,16 @@ Starting with a directory containing paired-end, gzipped fastq files, this snake
 
 
 ## Requires
-- snakemake
-- fastp
-- STAR
-- samtools
-- multiqc
+- [snakemake](https://snakemake.github.io/)
+- [fastp](https://github.com/opengene/fastp)
+- [STAR](https://github.com/alexdobin/STAR)
+- [samtools](https://www.htslib.org/)
+- [multiqc](https://seqera.io/multiqc/)
 
 ## Command
+```
 snakemake --cores n --config data_dir=fastq star_index=hg38
+```
 
 Where:
 - n = Number of cores available for script (minimum 4)
