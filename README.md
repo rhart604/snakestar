@@ -27,7 +27,16 @@ Starting with a directory containing paired-end, gzipped fastq files, this snake
 snakemake --cores n --config data_dir=fastq star_index=hg38
 ```
 
-Where:
+**Where:**
 - n = Number of cores available for script (minimum 4)
 - data_dir = Directory containing fastq files (default: fastq)
 - star_index = Directory containing STAR index (default: hg38)
+
+**Sample names** are extracted from fastq file names using everything before
+"_R*_L001.fastq.gz"
+
+## Output
+- qc Contains html and json output from fastp for individual fastq files
+ and multiqc_report.html with summary for all files
+- output All STAR output, including bam and bai indices, and alignment_summary.tsv, 
+ a tab-delimited table summarizing alignment statistics for each sample.
